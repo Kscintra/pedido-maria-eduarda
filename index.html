@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Pedido de Casamento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@400;500;600;700&family=Pinyon+Script&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #ffeef3;
+        --bg-dot: #f8cfdd;
+        --ink: #4a1025;
+        --ink-soft: #8a4a63;
+        --accent: #c2184f;
+        --accent-hover: #a81343;
+        --accent-ink: #ffffff;
+        --gold: #b8860b;
+        --gold-soft: #e3b94e;
+        --no-bg: #ffffff;
+        --no-ink: #7a3550;
+        --no-border: #eec3d2;
+        --heart-faint: rgba(194, 24, 79, 0.14);
+        --shadow: rgba(122, 20, 58, 0.22);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #200a15;
+          --bg-dot: #331222;
+          --ink: #ffe3ec;
+          --ink-soft: #d99ab2;
+          --accent: #e63a6e;
+          --accent-hover: #f04d80;
+          --accent-ink: #ffffff;
+          --gold: #e3b94e;
+          --gold-soft: #f2d07e;
+          --no-bg: #331222;
+          --no-ink: #f0b9cc;
+          --no-border: #5c2740;
+          --heart-faint: rgba(255, 92, 138, 0.16);
+          --shadow: rgba(0, 0, 0, 0.45);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: "Outfit", system-ui, -apple-system, sans-serif;
+        background-color: var(--bg);
+        background-image: radial-gradient(var(--bg-dot) 1.6px, transparent 1.7px);
+        background-size: 26px 26px;
+        color: var(--ink);
+        overflow: hidden;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .stage {
+        position: relative;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px 20px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+
+      /* Floating background hearts */
+      .bg-hearts { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+      .bg-hearts svg {
+        position: absolute;
+        fill: var(--heart-faint);
+        animation: floaty 7s ease-in-out infinite;
+      }
+      @keyframes floaty {
+        0%, 100% { transform: translateY(0) rotate(-6deg); }
+        50% { transform: translateY(-22px) rotate(8deg); }
+      }
+
+      .content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        max-width: 640px;
+        width: 100%;
+      }
+
+      .script {
+        font-family: "Pinyon Script", cursive;
+        font-size: clamp(2rem, 7vw, 2.9rem);
+        color: var(--accent);
+        margin: 0 0 2px;
+        line-height: 1.1;
+      }
+
+      .recipient {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic;
+        font-weight: 600;
+        font-size: clamp(1.85rem, 6.5vw, 2.55rem);
+        line-height: 1.1;
+        color: var(--accent);
+        margin: 2px 0 6px;
+      }
+
+      .ring-wrap {
+        display: flex;
+        justify-content: center;
+        margin: 6px 0 10px;
+      }
+      .ring { width: clamp(96px, 26vw, 132px); height: auto; animation: bob 3.2s ease-in-out infinite; }
+      @keyframes bob {
+        0%, 100% { transform: translateY(0) rotate(-2deg); }
+        50% { transform: translateY(-8px) rotate(2deg); }
+      }
+      .sparkle { transform-origin: center; animation: twinkle 1.8s ease-in-out infinite; }
+      .sparkle.s2 { animation-delay: 0.6s; }
+      .sparkle.s3 { animation-delay: 1.1s; }
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.25; transform: scale(0.7); }
+        50% { opacity: 1; transform: scale(1.15); }
+      }
+
+      h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(2.7rem, 11vw, 4.6rem);
+        line-height: 1.04;
+        margin: 0 0 14px;
+        letter-spacing: 0.01em;
+      }
+      h1 .heart-inline { color: var(--accent); }
+
+      .promise {
+        font-size: clamp(1rem, 4vw, 1.15rem);
+        line-height: 1.55;
+        color: var(--ink-soft);
+        margin: 0 auto 8px;
+        max-width: 46ch;
+      }
+
+      .plea {
+        min-height: 1.6em;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic;
+        font-weight: 600;
+        font-size: clamp(1.25rem, 5vw, 1.55rem);
+        color: var(--accent);
+        margin: 10px 0 26px;
+      }
+
+      .buttons {
+        position: relative;
+        height: 76px;
+        max-width: 440px;
+        margin: 0 auto;
+      }
+      .btn {
+        font-family: inherit;
+        font-size: 1.15rem;
+        font-weight: 700;
+        border-radius: 999px;
+        cursor: pointer;
+        min-height: 56px;
+        padding: 14px 0;
+        width: 132px;
+        transition: transform 0.25s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        touch-action: manipulation;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      #btn-yes {
+        position: absolute;
+        left: calc(50% - 146px);
+        top: 8px;
+        border: none;
+        background: var(--accent);
+        color: var(--accent-ink);
+        box-shadow: 0 12px 28px var(--shadow);
+        z-index: 3;
+      }
+      #btn-yes:hover { background: var(--accent-hover); }
+      #btn-yes:active { transform: scale(0.97) !important; }
+      #btn-yes:focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 3px; }
+
+      #btn-no {
+        position: absolute;
+        left: calc(50% + 14px);
+        top: 8px;
+        border: 2px solid var(--no-border);
+        background: var(--no-bg);
+        color: var(--no-ink);
+        z-index: 4;
+        transition: left 0.18s ease, top 0.18s ease, transform 0.18s ease;
+        will-change: left, top;
+      }
+      #btn-no.fleeing { position: fixed; margin: 0; }
+
+      /* Celebration */
+      .celebration { display: none; }
+      .celebration.show { display: block; animation: pop-in 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+      @keyframes pop-in {
+        from { opacity: 0; transform: scale(0.82) translateY(24px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+      }
+      .big-heart { width: clamp(110px, 32vw, 160px); height: auto; margin: 0 auto 6px; display: block; animation: heartbeat 1.15s ease-in-out infinite; }
+      @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        18% { transform: scale(1.12); }
+        36% { transform: scale(1); }
+        52% { transform: scale(1.08); }
+      }
+      .celebration h2 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(2.6rem, 11vw, 4.4rem);
+        line-height: 1.05;
+        margin: 0 0 14px;
+      }
+      .celebration h2 .sim { color: var(--accent); }
+      .celebration p {
+        font-size: clamp(1rem, 4vw, 1.15rem);
+        line-height: 1.6;
+        color: var(--ink-soft);
+        margin: 0 auto 10px;
+        max-width: 46ch;
+      }
+      .celebration .date-line {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic;
+        font-weight: 600;
+        font-size: 1.35rem;
+        color: var(--gold);
+        margin: 16px 0 30px;
+      }
+      #btn-again {
+        border: 2px solid var(--no-border);
+        background: var(--no-bg);
+        color: var(--no-ink);
+        width: auto;
+        padding: 12px 30px;
+        font-size: 1rem;
+      }
+      #btn-again:hover { border-color: var(--accent); color: var(--accent); }
+      #btn-again:focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 3px; }
+
+      .confetti-heart {
+        position: fixed;
+        top: -40px;
+        z-index: 10;
+        pointer-events: none;
+        animation: fall linear forwards;
+      }
+      @keyframes fall {
+        to { transform: translateY(112dvh) rotate(560deg); opacity: 0.15; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .bg-hearts svg, .ring, .sparkle, .big-heart { animation: none; }
+        #btn-no { transition: none; }
+        .celebration.show { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <div class="bg-hearts" aria-hidden="true">
+        <svg style="left:6%;top:12%;width:34px;animation-delay:0s" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.4 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.1 12 21 12 21z" transform="scale(0.92) translate(1,0)"/></svg>
+        <svg style="right:8%;top:18%;width:26px;animation-delay:1.2s" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg style="left:12%;bottom:16%;width:22px;animation-delay:2s" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg style="right:14%;bottom:22%;width:40px;animation-delay:0.6s" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg style="left:44%;top:6%;width:18px;animation-delay:1.7s" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </div>
+
+      <section class="content" id="ask">
+        <p class="script">uma pergunta importante…</p>
+
+        <div class="ring-wrap" aria-hidden="true">
+          <svg class="ring" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="78" r="32" stroke="var(--gold-soft)" stroke-width="7" />
+            <circle cx="60" cy="78" r="32" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 7" opacity="0.55" />
+            <path d="M60 14 L78 34 L60 52 L42 34 Z" fill="#bfe6f5" stroke="#7fc4de" stroke-width="2" stroke-linejoin="round" />
+            <path d="M42 34 H78 M60 14 L51 34 L60 52 L69 34 L60 14" stroke="#7fc4de" stroke-width="1.6" fill="none" />
+            <path class="sparkle" d="M30 22 l2.2 5.8 5.8 2.2 -5.8 2.2 -2.2 5.8 -2.2 -5.8 -5.8 -2.2 5.8 -2.2 Z" fill="var(--gold-soft)" />
+            <path class="sparkle s2" d="M92 30 l1.8 4.7 4.7 1.8 -4.7 1.8 -1.8 4.7 -1.8 -4.7 -4.7 -1.8 4.7 -1.8 Z" fill="var(--gold-soft)" />
+            <path class="sparkle s3" d="M84 6 l1.4 3.6 3.6 1.4 -3.6 1.4 -1.4 3.6 -1.4 -3.6 -3.6 -1.4 3.6 -1.4 Z" fill="var(--accent)" opacity="0.8" />
+          </svg>
+        </div>
+
+        <p class="recipient">Maria Eduarda Bortotto,</p>
+        <h1>Quer casar<br />comigo<span class="heart-inline">?</span></h1>
+        <p class="promise">
+          Prometo te fazer rir todos os dias, segurar sua mão em todas as
+          fases da vida — e dividir a última fatia de pizza. Quase sempre.
+        </p>
+        <p class="plea" id="plea" aria-live="polite">Escolhe com o coração…</p>
+
+        <div class="buttons">
+          <button class="btn" id="btn-yes" type="button">Sim</button>
+          <button class="btn" id="btn-no" type="button" aria-label="Não (boa sorte tentando)">Não</button>
+        </div>
+      </section>
+
+      <section class="content celebration" id="celebration" aria-live="polite">
+        <svg class="big-heart" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="var(--accent)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <p class="script">eu sabia!</p>
+        <h2>Você disse <span class="sim">SIM!</span></h2>
+        <p id="celebration-text">
+          Melhor decisão da sua vida. Agora é oficial: o nosso para sempre
+          começa agora.
+        </p>
+        <p class="date-line" id="date-line"></p>
+        <button class="btn" id="btn-again" type="button">Pedir de novo</button>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        var btnYes = document.getElementById("btn-yes");
+        var btnNo = document.getElementById("btn-no");
+        var plea = document.getElementById("plea");
+        var ask = document.getElementById("ask");
+        var celebration = document.getElementById("celebration");
+        var celebrationText = document.getElementById("celebration-text");
+        var dateLine = document.getElementById("date-line");
+        var btnAgain = document.getElementById("btn-again");
+
+        var attempts = 0;
+        var lastFlee = 0;
+
+        var pleas = [
+          "Escolhe com o coração…",
+          "Ei! Esse botão é tímido…",
+          "Tem certeza? Pensa bem…",
+          "O “não” está com vergonha…",
+          "Não adianta, ele é rápido!",
+          "O destino já decidiu, viu?",
+          "Olha o “sim” ficando maior…",
+          "Desiste do “não”, vai…",
+          "Ele nunca vai deixar você clicar.",
+          "Só resta uma opção mesmo…",
+          "Aceita que dói menos: aperta o sim!"
+        ];
+
+        function bottomReserve() {
+          var pad = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
+          return pad + 20;
+        }
+
+        function flee(pointerX, pointerY) {
+          var now = Date.now();
+          if (now - lastFlee < 120) return;
+          lastFlee = now;
+          attempts++;
+
+          plea.textContent = pleas[Math.min(attempts, pleas.length - 1)];
+
+          // The "Sim" grows a little with every attempt.
+          var scale = 1 + Math.min(attempts * 0.045, 0.4);
+          btnYes.style.transform = "scale(" + scale + ")";
+
+          // Detach the "Não" so it can roam the whole screen.
+          var rect = btnNo.getBoundingClientRect();
+          if (!btnNo.classList.contains("fleeing")) {
+            btnNo.classList.add("fleeing");
+            btnNo.style.left = rect.left + "px";
+            btnNo.style.top = rect.top + "px";
+            // Force reflow so the transition to the new spot animates.
+            void btnNo.offsetWidth;
+          }
+
+          var bw = btnNo.offsetWidth;
+          var bh = btnNo.offsetHeight;
+          var margin = 14;
+          var maxX = Math.max(margin, window.innerWidth - bw - margin);
+          var maxY = Math.max(margin, window.innerHeight - bh - bottomReserve());
+
+          var yesRect = btnYes.getBoundingClientRect();
+          var yesCx = yesRect.left + yesRect.width / 2;
+          var yesCy = yesRect.top + yesRect.height / 2;
+          var px = typeof pointerX === "number" ? pointerX : rect.left + bw / 2;
+          var py = typeof pointerY === "number" ? pointerY : rect.top + bh / 2;
+
+          // Pick the spot farthest from the pointer and from the "Sim".
+          var best = null;
+          var bestScore = -1;
+          for (var i = 0; i < 40; i++) {
+            var x = margin + Math.random() * Math.max(0, maxX - margin);
+            var y = margin + Math.random() * Math.max(0, maxY - margin);
+            var cx = x + bw / 2;
+            var cy = y + bh / 2;
+            var dPointer = Math.hypot(cx - px, cy - py);
+            var dYes = Math.hypot(cx - yesCx, cy - yesCy);
+            var score = Math.min(dPointer, 320) + Math.min(dYes, 260);
+            if (dYes < 150) score -= 400;
+            if (score > bestScore) {
+              bestScore = score;
+              best = { x: x, y: y };
+            }
+          }
+
+          btnNo.style.left = best.x + "px";
+          btnNo.style.top = best.y + "px";
+        }
+
+        // Flee on hover, touch, click attempt and keyboard focus.
+        btnNo.addEventListener("pointerenter", function (e) { flee(e.clientX, e.clientY); });
+        btnNo.addEventListener("pointerdown", function (e) {
+          e.preventDefault();
+          flee(e.clientX, e.clientY);
+        });
+        btnNo.addEventListener("touchstart", function (e) {
+          e.preventDefault();
+          var t = e.touches[0];
+          flee(t ? t.clientX : undefined, t ? t.clientY : undefined);
+        }, { passive: false });
+        btnNo.addEventListener("click", function (e) {
+          e.preventDefault();
+          flee(e.clientX, e.clientY);
+        });
+        btnNo.addEventListener("focus", function () {
+          flee();
+          btnNo.blur();
+        });
+
+        // Flee when the pointer merely gets close — no catching it.
+        document.addEventListener("pointermove", function (e) {
+          if (e.pointerType !== "mouse") return;
+          if (celebration.classList.contains("show")) return;
+          var rect = btnNo.getBoundingClientRect();
+          var cx = rect.left + rect.width / 2;
+          var cy = rect.top + rect.height / 2;
+          if (Math.hypot(e.clientX - cx, e.clientY - cy) < 95) {
+            flee(e.clientX, e.clientY);
+          }
+        });
+
+        // Keep it on screen if the window changes size.
+        window.addEventListener("resize", function () {
+          if (!btnNo.classList.contains("fleeing")) return;
+          var bw = btnNo.offsetWidth;
+          var bh = btnNo.offsetHeight;
+          var x = Math.min(parseFloat(btnNo.style.left) || 0, window.innerWidth - bw - 14);
+          var y = Math.min(parseFloat(btnNo.style.top) || 0, window.innerHeight - bh - bottomReserve());
+          btnNo.style.left = Math.max(14, x) + "px";
+          btnNo.style.top = Math.max(14, y) + "px";
+        });
+
+        function rainHearts() {
+          var colors = ["#c2184f", "#e63a6e", "#ff7ba3", "#e3b94e", "#ffb3c8"];
+          var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          var count = reduce ? 24 : 90;
+          for (var i = 0; i < count; i++) {
+            var heart = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            heart.setAttribute("viewBox", "0 0 24 24");
+            heart.setAttribute("class", "confetti-heart");
+            var size = 14 + Math.random() * 26;
+            heart.setAttribute("width", size);
+            heart.setAttribute("height", size);
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = 2.4 + Math.random() * 2.6 + "s";
+            heart.style.animationDelay = Math.random() * 1.4 + "s";
+            var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            path.setAttribute("d", "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z");
+            path.setAttribute("fill", colors[Math.floor(Math.random() * colors.length)]);
+            heart.appendChild(path);
+            document.body.appendChild(heart);
+            (function (el) {
+              setTimeout(function () { el.remove(); }, 7000);
+            })(heart);
+          }
+        }
+
+        btnYes.addEventListener("click", function () {
+          if (attempts >= 3) {
+            celebrationText.textContent =
+              "Melhor decisão da sua vida — e olha que você tentou apertar o “não” " +
+              attempts + " vezes antes. Agora é oficial: o nosso para sempre começa agora.";
+          } else {
+            celebrationText.textContent =
+              "Melhor decisão da sua vida. Agora é oficial: o nosso para sempre começa agora.";
+          }
+          var today = new Date();
+          dateLine.textContent =
+            "O sim mais bonito — " +
+            today.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+          ask.style.display = "none";
+          btnNo.style.display = "none";
+          celebration.classList.add("show");
+          rainHearts();
+        });
+
+        btnAgain.addEventListener("click", function () {
+          attempts = 0;
+          plea.textContent = pleas[0];
+          btnYes.style.transform = "";
+          btnNo.classList.remove("fleeing");
+          btnNo.style.left = "";
+          btnNo.style.top = "";
+          btnNo.style.display = "";
+          celebration.classList.remove("show");
+          ask.style.display = "";
+        });
+      })();
+    </script>
+  </body>
+</html>
